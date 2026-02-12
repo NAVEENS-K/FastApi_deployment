@@ -108,7 +108,9 @@ Configured API base URL:
 
 VITE_API_URL=http://<EC2_PUBLIC_IP>
 
-4️⃣ Nginx Configuration
+
+4️⃣ Nginx Configuration:
+
 SPA Routing Fix
 
 To prevent 404 errors on page reload:
@@ -128,13 +130,16 @@ location /risk/ {
     proxy_set_header X-Real-IP $remote_addr;
 }
 
-🔥 Major Issues Faced & Solutions
-1️⃣ RDS Connection Timeout
+
+
+🔥 Major Issues Faced & Solutions:
+
+1️⃣ RDS Connection Timeout:
 
 Cause: RDS Security Group did not allow EC2 SG
 Fix: Added EC2 Security Group as inbound source on port 5432
 
-2️⃣ SSL / pg_hba Errors
+2️⃣ SSL / pg_hba Errors:
 
 Cause: AWS RDS requires encrypted connections
 Fix: Added sslmode=require in DATABASE_URL
@@ -142,17 +147,17 @@ Fix: Added sslmode=require in DATABASE_URL
 Why required?
 RDS enforces encrypted connections via PostgreSQL configuration.
 
-3️⃣ Password Authentication Failed
+3️⃣ Password Authentication Failed:
 
 Cause: Incorrect password / special characters not URL encoded
 Fix: Reset password and properly encoded special characters
 
-4️⃣ DATABASE_URL was None
+4️⃣ DATABASE_URL was None:
 
 Cause: Environment variable not loaded in shell
 Fix: Exported variable before starting Gunicorn
 
-5️⃣ CORS Errors
+5️⃣ CORS Errors:
 
 Cause: Frontend (port 5173) and backend (port 8000) are different origins
 Fix: Added FastAPI CORS middleware:
@@ -170,12 +175,14 @@ app.add_middleware(
 in frotend:
     BASE_URL = "http://<EC2_PUBLIC_IP>:8000";
 
-6️⃣ React Reload 404 Error
+6️⃣ React Reload 404 Error:
 
 Cause: Nginx tried to resolve route as physical file
 Fix: Added try_files rule to serve index.html
 
-🔐 Security Considerations
+
+
+🔐 Security Considerations:
 
 RDS is not publicly accessible
 
@@ -187,7 +194,9 @@ Environment variables used for secrets
 
 SSL enforced for DB communication
 
-📚 Key Learnings
+
+
+📚 Key Learnings:
 
 Security Groups operate at network layer
 
